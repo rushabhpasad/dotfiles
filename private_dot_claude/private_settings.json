@@ -54,6 +54,7 @@
     ],
     "defaultMode": "auto"
   },
+  "model": "fable[1m]",
   "hooks": {
     "PreToolUse": [
       {
@@ -157,6 +158,5 @@
       "**Org-specific CLIs**: None configured",
       "routine under /Users/rpasad/stl/aif-platform/ prefix"
     ]
-  },
-  "model": "claude-fable-5[1m]"
+  }
 }

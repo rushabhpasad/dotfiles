@@ -1,8 +1,8 @@
 # This is Git's per-user configuration file.
 [user]
 	name = Rushabh Pasad
-	email = rushabh@samyaktechlabs.com
-	signingKey = 27F63F9E37333E1AF248F23467B1C5F19E1AF77D
+	email = rushabh.pasad@testlify.com
+	signingKey = B3E5F0F39452FAA21E8CADBB4199574005EEA5D7
 [includeIf "gitdir:/Users/rpasad/testlify/"]
 	path = ~/.gitconfig-testlify
 [push]
@@ -25,7 +25,7 @@
 	template = /Users/rpasad/.stCommitMsg
 	gpgSign = true
 [gpg]
-	program = /opt/homebrew/bin/gpg
+	program = gpg
 	format = openpgp
 [tag]
 	forceSignAnnotated = true
