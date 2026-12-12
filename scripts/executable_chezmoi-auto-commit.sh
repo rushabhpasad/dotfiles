@@ -127,25 +127,10 @@ if [[ -n "$DIFF_OUTPUT" ]]; then
   # Commit + push (only if staged changes exist)
   # --------------------------------------------------
   if ! git diff --cached --quiet; then
-    committed=0
-
-    if command -v gk >/dev/null 2>&1; then
-      log "Generating AI commit message via gk..."
-      if run_cmd gk ai commit --force --add-description; then
-        committed=1
-      else
-        log "WARN: gk ai commit failed. Falling back to timestamped message."
-      fi
-    fi
-
-    if [[ $committed -eq 0 ]]; then
-      COMMIT_MSG="auto: periodic dotfile backup ($(timestamp))"
-      if run_cmd git commit -m "$COMMIT_MSG"; then
-        committed=1
-      else
-        log "ERROR: commit failed."
-        exit 1
-      fi
+    COMMIT_MSG="auto: periodic dotfile backup ($(timestamp))"
+    if ! run_cmd git commit -m "$COMMIT_MSG"; then
+      log "ERROR: commit failed."
+      exit 1
     fi
 
     if run_cmd git push; then

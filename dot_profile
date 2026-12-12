@@ -27,7 +27,6 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="/opt/homebrew/opt/postgresql/bin:$PATH"
 export PATH="/usr/local/bin:$PATH"
 export PATH="/opt/homebrew/opt/php/sbin:$PATH"
-export PATH="$PATH:/Applications/Araxis Merge.app/Contents/Utilities"
 export PATH="/Users/rpasad/.antigravity/antigravity/bin:$PATH"
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
 
