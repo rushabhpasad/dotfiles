@@ -48,9 +48,12 @@ if command -v brew >/dev/null 2>&1; then
   log "Refreshing Brewfile..."
 
   TMP_BREWFILE="$(mktemp)"
-  run_cmd brew bundle dump --force --file="$TMP_BREWFILE" || true
-
-  if [[ ! -f "$BREWFILE" ]] || ! cmp -s "$TMP_BREWFILE" "$BREWFILE"; then
+  # A failed or empty dump must never replace the Brewfile: it would be
+  # committed as a deletion and pushed.
+  if ! run_cmd brew bundle dump --force --file="$TMP_BREWFILE" || [[ ! -s "$TMP_BREWFILE" ]]; then
+    rm -f "$TMP_BREWFILE"
+    log "ERROR: brew bundle dump failed or produced an empty file. Keeping existing Brewfile."
+  elif [[ ! -f "$BREWFILE" ]] || ! cmp -s "$TMP_BREWFILE" "$BREWFILE"; then
     mv "$TMP_BREWFILE" "$BREWFILE"
     log "Brewfile updated."
   else
