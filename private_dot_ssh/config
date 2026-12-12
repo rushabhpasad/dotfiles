@@ -58,3 +58,10 @@ Host oci
   HostName 140.245.14.93
   User ubuntu
   IdentityFile ~/secrets/stl/oci/mna-id-rsa
+  
+Host jain-wp
+  HostName cloud.jainuniversity.org
+  User jainuniversity
+  Port 10240
+  IdentityFile ~/.ssh/id_ed25519
+  IdentitiesOnly yes

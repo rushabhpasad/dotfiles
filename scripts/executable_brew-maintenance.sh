@@ -61,13 +61,17 @@ run_cmd brew update || true
 # --------------------------------------------------
 # Upgrade only leaf formulae
 # --------------------------------------------------
-LEAVES="$(brew leaves || true)"
+# Only pass leaves that are actually outdated; brew warns "already installed"
+# for every up-to-date name. Match on the last path component because tapped
+# formulae may be listed with or without their tap prefix.
+OUTDATED_LEAVES="$(awk -F/ 'NR==FNR { outdated[$NF] = 1; next } ($NF in outdated)' \
+  <(brew outdated --formula --quiet || true) <(brew leaves || true))"
 
-if [[ -n "$LEAVES" ]]; then
+if [[ -n "$OUTDATED_LEAVES" ]]; then
   # shellcheck disable=SC2086
-  run_cmd brew upgrade $LEAVES || true
+  run_cmd brew upgrade --formula $OUTDATED_LEAVES || true
 else
-  log "No leaf formulae to upgrade."
+  log "No outdated leaf formulae."
 fi
 
 # --------------------------------------------------
@@ -78,13 +82,23 @@ OUTDATED_CASKS="$(brew outdated --cask --greedy --quiet || true)"
 if [[ -n "$OUTDATED_CASKS" ]]; then
   log "Reinstalling outdated casks..."
 
-  while IFS= read -r cask; do
-    [[ -z "$cask" ]] && continue
+  # Single brew process: brew resets sudo's credential cache once per process,
+  # so batching means one password prompt instead of one per cask.
+  # shellcheck disable=SC2086
+  if ! run_cmd brew reinstall --cask $OUTDATED_CASKS; then
+    log "Batch reinstall failed; retrying still-outdated casks one at a time..."
+    REMAINING_CASKS="$(brew outdated --cask --greedy --quiet || true)"
 
-    if ! run_cmd brew reinstall --cask "$cask"; then
-      log "WARN: failed to reinstall cask → $cask"
-    fi
-  done <<< "$OUTDATED_CASKS"
+    # Read the list on fd 3: cask installers (gcloud-cli, codex, ...) drain stdin,
+    # which would swallow the remaining casks and silently end the loop.
+    while IFS= read -r cask <&3; do
+      [[ -z "$cask" ]] && continue
+
+      if ! run_cmd brew reinstall --cask "$cask"; then
+        log "WARN: failed to reinstall cask → $cask"
+      fi
+    done 3<<< "$REMAINING_CASKS"
+  fi
 else
   log "No outdated casks."
 fi

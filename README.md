@@ -118,3 +118,10 @@ rm ~/.config/rpasad/bootstrap-defaults.done
 - Verify chezmoi state: `chezmoi diff` should be empty
 - Verify brew leaves match expectations: `brew leaves | diff - <(grep '^brew ' ~/.Brewfile | sed 's/brew "\([^"]*\)".*/\1/')`
 - Restart your terminal or run `exec zsh`
+- Enable Touch ID for `sudo` (one-time, per machine), so `~/scripts/brew-maintenance.sh` and other `sudo` prompts take a fingerprint instead of a typed password:
+
+  ```bash
+  sed 's/^#auth/auth/' /etc/pam.d/sudo_local.template | sudo tee /etc/pam.d/sudo_local
+  ```
+
+  `sudo_local` survives macOS updates. Needs a Touch ID sensor (built-in, or a Magic Keyboard with Touch ID); without one, `sudo` falls back to the password prompt.
