@@ -58,6 +58,11 @@ Host oci
   HostName 140.245.14.93
   User ubuntu
   IdentityFile ~/secrets/stl/oci/mna-id-rsa
+
+Host jyot-em-prod
+  HostName 13.206.6.215
+  User ubuntu
+  IdentityFile ~/secrets/stl/jyot/jyot-em-prod.pem
   
 Host jain-wp
   HostName cloud.jainuniversity.org

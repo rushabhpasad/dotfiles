@@ -152,8 +152,6 @@ cask "gcloud-cli"
 cask "gimp"
 # Git client focusing on productivity
 cask "gitkraken"
-# CLI for GitKraken
-cask "gitkraken-cli"
 # Web browser
 cask "google-chrome"
 # Client for the Google Drive storage service

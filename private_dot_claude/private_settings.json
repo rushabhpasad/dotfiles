@@ -90,7 +90,6 @@
     "code-simplifier@claude-plugins-official": true,
     "document-skills@anthropic-agent-skills": true,
     "frontend-design@claude-plugins-official": true,
-    "gitkraken-hooks@gitkraken": true,
     "pyright-lsp@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
     "swift-lsp@claude-plugins-official": true,
@@ -126,6 +125,38 @@
       "autoUpdate": true
     }
   },
+  "modelSettings": {
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    }
+  },
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark",
@@ -158,37 +189,5 @@
       "**Org-specific CLIs**: None configured",
       "routine under /Users/rpasad/stl/aif-platform/ prefix"
     ]
-  },
-  "modelSettings": {
-    "claude-fable-5-2": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-5-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-sonnet-5-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-haiku-5-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-fable-5-1": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-sonnet-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-fable-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-4-8": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-4-7": {
-      "autoCompactWindow": 1000000
-    }
   }
 }
